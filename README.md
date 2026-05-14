@@ -1,6 +1,6 @@
 # Facebook Clone MERN
 
-A modern Facebook-inspired social media web application built using the MERN Stack.
+A modern Facebook-inspired social media web application built using the MERN Stack, with few features.
 
 ## 🚀 Features
 
