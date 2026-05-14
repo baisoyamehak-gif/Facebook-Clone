@@ -2,7 +2,6 @@ const express = require("express");
 const cors = require("cors");
 const path = require("path");
 const dotenv = require("dotenv");
-const mongoose = require("mongoose");
 
 dotenv.config();
 
@@ -10,18 +9,13 @@ const connectDB = require("./config/db");
 
 const app = express();
 
-/* ================= CONNECT DATABASE ================= */
+/* DATABASE */
 
 connectDB();
 
-/* ================= MIDDLEWARE ================= */
+/* MIDDLEWARE */
 
-app.use(
-  cors({
-    origin: "*",
-  })
-);
-
+app.use(cors());
 app.use(express.json());
 
 app.use(
@@ -31,7 +25,7 @@ app.use(
   )
 );
 
-/* ================= ROUTES ================= */
+/* ROUTES */
 
 app.use(
   "/api/auth",
@@ -48,19 +42,15 @@ app.use(
   require("./routes/userRoutes")
 );
 
-/* ================= TEST ROUTE ================= */
-
-app.get("/", (req, res) => {
-  res.send("API Running...");
-});
-
-/* ================= SERVER ================= */
+/* SERVER */
 
 const PORT =
   process.env.PORT || 5000;
 
 app.listen(PORT, () => {
+
   console.log(
     `Server running on port ${PORT}`
   );
+
 });
